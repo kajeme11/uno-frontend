@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useEffect, useState } from "react";
 import * as authAPI from "../api/auth";
 
 const AuthContext = createContext(null);
@@ -46,8 +46,18 @@ export function AuthProvider({ children }) {
   );
 }
 
+/** 
+ *  React Fast Refresh constraintm not a runtime bug in your logic.
+ * Fast Refresh expects a file to export React components only
+ * Importing a component and hook breaks Fast Refresh
+ * 
+
+
+
 export function useAuth() {
   const context = useContext(AuthContext);
   if (!context) throw new Error("useAth must be used within AuthProvider");
   return context;
 }
+
+ */
