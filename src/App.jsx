@@ -1,13 +1,28 @@
 // import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
+import { AuthProvider } from "./auth/AuthProvider";
+import AuthPage from "./pages/authsection/AuthPage";
+import ProtectedRoute from "./auth/ProtectedRoute";
+import Lobby from "./pages/lobby/Lobby";
 
 function App() {
   return (
-    <>
-      <div className="app-container">
-        <h1 className="main0title">UNO</h1>
-      </div>
-    </>
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<AuthPage />} />
+          <Route
+            path="/lobby"
+            element={
+              <ProtectedRoute>
+                <Lobby />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 
