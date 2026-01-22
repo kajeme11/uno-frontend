@@ -28,6 +28,10 @@ export function AuthProvider({ children }) {
   }
 
   async function login(identifier, password) {
+    console.log("###############");
+    console.log(identifier);
+    console.log(password);
+    console.log("###############");
     const usr = await authAPI.login(identifier, password);
     setUser(usr);
     return usr;

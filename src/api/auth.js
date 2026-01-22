@@ -14,7 +14,10 @@ export async function register({ email, username, password }) {
   return data;
 }
 
-export async function login({ identifier, password }) {
+export async function login(identifier, password) {
+  console.log("--------------");
+  console.log(identifier, password);
+  console.log("--------------");
   const res = await fetch(`${API_BASE}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
